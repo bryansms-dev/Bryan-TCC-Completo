@@ -1,0 +1,250 @@
+:root {
+    --main-color: #00f7ff;
+    --accent-2: #0066ff;
+    --bg-dark: #0f0f1e;
+    --bg-light: #1f1f3a;
+    --black: #13131a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    list-style: none;
+    font-family: "Montserrat", sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-light) 100%);
+    color: white;
+    min-height: 100vh;
+}
+
+
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 99;
+    background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-light) 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.logo {
+    font-family: "Orbitron", sans-serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--main-color);
+    text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+}
+
+header nav ul {
+    display: flex;
+    gap: 40px;
+}
+
+header nav ul a {
+    text-decoration: none;
+    color: white;
+    font-size: 1.1rem;
+    position: relative;
+    padding: 5px 0;
+    display: inline-block;
+}
+
+header nav ul a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--main-color);
+    transition: width 0.5s ease;
+}
+
+header nav ul a:hover::after,
+header nav ul a.current::after {
+    width: 100%;
+}
+
+/* ===== CONTEÚDO DO ORGANOGRAMA ===== */
+.org-container {
+    padding: 140px 5vw 80px;
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.org-title {
+    font-family: "Orbitron", sans-serif;
+    font-size: 2.4rem;
+    margin-bottom: 1rem;
+}
+
+.org-title span {
+    color: var(--main-color);
+    text-shadow: 0 0 10px rgba(0, 247, 255, 0.4);
+}
+
+.org-subtitle {
+    color: #b8b8d0;
+    font-size: 1.05rem;
+    max-width: 640px;
+    margin: 0 auto 4rem;
+    line-height: 1.6;
+}
+
+.org-chart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ===== CADA CARGO ===== */
+.org-node {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.org-node.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.org-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 247, 255, 0.25);
+    border-radius: 14px;
+    padding: 1.6rem 1.4rem;
+    cursor: pointer;
+    min-width: 200px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.org-card:hover {
+    transform: translateY(-4px) scale(1.03);
+    border-color: var(--main-color);
+    box-shadow: 0 0 25px rgba(0, 247, 255, 0.35);
+    background: rgba(0, 247, 255, 0.06);
+}
+
+.org-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.6rem;
+}
+
+.org-card h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+/* Cargo raiz (fundador) em destaque */
+.org-node.root .org-card {
+    background: linear-gradient(90deg, rgba(0, 247, 255, 0.12), rgba(0, 102, 255, 0.12));
+    border: 1px solid var(--main-color);
+    min-width: 260px;
+}
+
+.org-node.root .org-icon {
+    font-size: 2.4rem;
+}
+
+.org-node.root h3 {
+    font-family: "Orbitron", sans-serif;
+    font-size: 1.2rem;
+}
+
+/* ===== LINHAS CONECTORAS (estilo organograma) ===== */
+.org-branches {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 50px 30px;
+    position: relative;
+    margin-top: 55px;
+    padding-top: 40px;
+    border-top: 2px solid rgba(0, 247, 255, 0.4);
+}
+
+.org-node.root {
+    position: relative;
+}
+
+.org-node.root::after {
+    content: '';
+    position: absolute;
+    bottom: -55px;
+    left: 50%;
+    width: 2px;
+    height: 55px;
+    background: rgba(0, 247, 255, 0.4);
+}
+
+.org-branches .org-node {
+    position: relative;
+}
+
+.org-branches .org-node::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 40px;
+    background: rgba(0, 247, 255, 0.4);
+}
+
+/* ===== DESCRIÇÃO EXPANSÍVEL AO CLICAR ===== */
+.org-desc {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    color: #cfd0e6;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: none;
+    border-radius: 0 0 14px 14px;
+    transition: max-height 0.4s ease, opacity 0.4s ease, padding 0.4s ease;
+    padding: 0 1.4rem;
+}
+
+.org-node.open .org-desc {
+    max-height: 220px;
+    opacity: 1;
+    padding: 1.2rem 1.4rem;
+}
+
+.org-node.open .org-card {
+    border-radius: 14px 14px 0 0;
+    border-color: var(--main-color);
+}
+
+@media (max-width: 700px) {
+    header {
+        padding: 15px 20px;
+    }
+
+    header nav ul {
+        gap: 20px;
+    }
+
+    .org-title {
+        font-size: 1.8rem;
+    }
+
+    .org-card {
+        min-width: 150px;
+    }
+}

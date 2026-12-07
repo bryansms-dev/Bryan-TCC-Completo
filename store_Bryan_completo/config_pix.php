@@ -1,0 +1,5 @@
+<?php
+
+const PIX_CHAVE  = '12804373673';
+const PIX_NOME   = 'CAFETERIA TASTY';
+const PIX_CIDADE = 'IPATINGA';
